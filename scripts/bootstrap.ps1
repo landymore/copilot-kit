@@ -76,6 +76,10 @@ $toolsRc = 0
 & (Join-Path $PSScriptRoot "setup-tools.ps1")
 if ($LASTEXITCODE -ne 0) { $toolsRc = $LASTEXITCODE }
 
+$promptRc = 0
+& (Join-Path $PSScriptRoot "setup-prompt.ps1")
+if ($LASTEXITCODE -ne 0) { $promptRc = $LASTEXITCODE }
+
 $memRc = 0
 $mem = Join-Path $kit "memories.jsonl"
 if (Test-Path $mem) {
@@ -93,5 +97,5 @@ if (Test-Path $mem) {
 }
 
 Write-Output "Open a new Copilot session, then run: copilot skill list"
-if ($toolsRc -ne 0 -or $memRc -ne 0) { exit 1 }
+if ($toolsRc -ne 0 -or $promptRc -ne 0 -or $memRc -ne 0) { exit 1 }
 exit 0

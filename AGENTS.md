@@ -4,7 +4,7 @@ Guidance for Copilot CLI, VS Code, and Copilot cloud agent. Prefer this file for
 
 ## Machine setup
 
-If the user asks to set up this machine, bootstrap Copilot, or install this kit how they like it, follow the `bootstrap-machine` skill. Assume the kit is not cloned yet. Clone it to `~/source/copilot-kit`, or `%USERPROFILE%\source\copilot-kit` on Windows, after creating that source directory if needed. Then run the bootstrap script. That installs the user profile, the cloud engineering org, upgrades the dev tools, and imports `memories.jsonl`. Do not copy this kit into other repositories. Do not run `gh auth login` or `az login` unless the user asks.
+If the user asks to set up this machine, bootstrap Copilot, or install this kit how they like it, follow the `bootstrap-machine` skill. Assume the kit is not cloned yet. Clone it to `~/source/copilot-kit`, or `%USERPROFILE%\source\copilot-kit` on Windows, after creating that source directory if needed. Then run the bootstrap script. That installs the user profile, the cloud engineering org, upgrades the dev tools, configures the Windows PowerShell prompt (oh-my-posh pure theme, Meslo Nerd Font), and imports `memories.jsonl`. Do not copy this kit into other repositories. Do not run `gh auth login` or `az login` unless the user asks.
 
 ## Who to talk to
 

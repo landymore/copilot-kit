@@ -41,7 +41,7 @@ if it is not there (Windows: %USERPROFILE%\source\copilot-kit).
 Then follow .github/skills/bootstrap-machine/SKILL.md and set up this machine.
 ```
 
-The repo will not be on the machine yet. Copilot creates `~/source` or `%USERPROFILE%\source` if needed, clones the kit there, and runs the bootstrap script. That copies skills, agents, the cloud engineering org, and instructions into your user profile, upgrades the dev tools, and imports `memories.jsonl`. Start a new Copilot session after that. The installed copy then loads in every repo on that machine.
+The repo will not be on the machine yet. Copilot creates `~/source` or `%USERPROFILE%\source` if needed, clones the kit there, and runs the bootstrap script. That copies skills, agents, the cloud engineering org, and instructions into your user profile, upgrades the dev tools, sets up the Windows prompt (oh-my-posh, Meslo Nerd Font), and imports `memories.jsonl`. Start a new Copilot session after that. The installed copy then loads in every repo on that machine.
 
 You can run the same install yourself.
 
