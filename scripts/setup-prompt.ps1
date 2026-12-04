@@ -35,21 +35,38 @@ $profilePath = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShe
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $profilePath) | Out-Null
 $marker = "# copilot-kit prompt"
 $existing = if (Test-Path $profilePath) { Get-Content $profilePath -Raw } else { "" }
+$oldLines = @(
+    $marker
+    'if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {'
+    '    $theme = Join-Path $env:POSH_THEMES_PATH "pure.omp.json"'
+    '    if (-not (Test-Path $theme)) { $theme = "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/pure.omp.json" }'
+    '    oh-my-posh init pwsh --config $theme | Invoke-Expression'
+    '}'
+)
+$newLines = @(
+    $marker
+    'if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {'
+    '    $theme = "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/pure.omp.json"'
+    '    if ($env:POSH_THEMES_PATH) {'
+    '        $localTheme = Join-Path $env:POSH_THEMES_PATH "pure.omp.json"'
+    '        if (Test-Path -LiteralPath $localTheme) { $theme = $localTheme }'
+    '    }'
+    '    oh-my-posh init pwsh --config $theme | Invoke-Expression'
+    '}'
+)
 if ($existing -notmatch [regex]::Escape($marker)) {
-    $block = @(
-        ""
-        $marker
-        'if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {'
-        '    $theme = Join-Path $env:POSH_THEMES_PATH "pure.omp.json"'
-        '    if (-not (Test-Path $theme)) { $theme = "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/pure.omp.json" }'
-        '    oh-my-posh init pwsh --config $theme | Invoke-Expression'
-        '}'
-        ""
-    ) -join "`r`n"
+    $block = "`r`n" + ($newLines -join "`r`n") + "`r`n"
     Add-Content -Path $profilePath -Value $block -Encoding utf8
     Write-Output "Added oh-my-posh pure theme to $profilePath"
 } else {
-    Write-Output "Prompt already configured in $profilePath"
+    $oldPattern = ($oldLines | ForEach-Object { [regex]::Escape($_) }) -join '\r?\n'
+    if ($existing -match $oldPattern) {
+        $updated = ([regex]::new($oldPattern)).Replace($existing, [System.Text.RegularExpressions.MatchEvaluator]{ $newLines -join "`r`n" }, 1)
+        Set-Content -Path $profilePath -Value $updated -Encoding utf8 -NoNewline
+        Write-Output "Repaired oh-my-posh pure theme in $profilePath"
+    } else {
+        Write-Output "Prompt already configured in $profilePath"
+    }
 }
 
 # Windows Terminal default font. Edits the first settings.json found; skips if a default font is already set.
